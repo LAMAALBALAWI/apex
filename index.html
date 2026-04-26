@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قِمّة | Apex - فريق نسائي سعودي للرياضات الإلكترونية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* الألوان والدرجات المعتمدة */
+        :root {
+            --primary-orange: #FF745C;
+            --dark-orange: #DB5E4A;
+            --black: #000000;
+            --white: #FFFFFF;
+            --grey-text: #A6A6A6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر المتجاوب */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .logo { font-weight: 700; font-size: 1.4rem; color: var(--black); }
+
+        nav { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary-orange); }
+
+        /* قسم الهيرو */
+        .hero {
+            text-align: center;
+            padding: clamp(60px, 10vw, 120px) 20px;
+            background: var(--white);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 8vw, 60px);
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: gray;
+            font-size: 1.1rem;
+        }
+
+        .sub-hero { margin-top: 15px !important; font-size: 0.95rem !important; color: var(--grey-text); }
+
+        /* شريط الثقة */
+        .trust {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 30px;
+            background: #fcfcfc;
+            color: var(--grey-text);
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* الأقسام العامة */
+        section { padding: clamp(40px, 8vw, 80px) 5%; }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--black);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-orange);
+            margin: 15px auto;
+        }
+
+        /* الشبكة والكروت */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            border: 1px solid #eee;
+            padding: 30px;
+            border-radius: 8px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        .card:hover:not(.no-hover) {
+            border-color: var(--primary-orange);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .grey-bg { background-color: #f9f9f9; }
+
+        /* القوائم داخل الكروت */
+        ul { list-style: none; margin-top: 15px; }
+        ul li { position: relative; padding-right: 20px; margin-bottom: 10px; font-size: 0.95rem; }
+        ul li::before {
+            content: '•';
+            color: var(--primary-orange);
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+
+        /* خطوات العمل */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .step span {
+            width: 45px;
+            height: 45px;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        /* الأسئلة الشائعة */
+        .qa { border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .qa h3 { color: var(--dark-orange); margin-bottom: 10px; }
+
+        /* قسم التواصل */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            border: 2px solid var(--black);
+            padding: clamp(25px, 5vw, 45px);
+            border-radius: 12px;
+            text-align: center;
+            background: var(--white);
+            flex: 1 1 320px;
+            max-width: 500px;
+        }
+
+        .email-link {
+            display: block;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            font-weight: 700;
+            color: var(--primary-orange);
+            text-decoration: none;
+            margin: 20px 0;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .btn-main {
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+            width: 100%;
+        }
+
+        footer p { color: var(--grey-text); font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            header { justify-content: center; gap: 10px; }
+            .contact-card { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">قِمّة | Apex</div>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#about">من نحن</a>
+            <a href="#paths">المسارات</a>
+            <a href="#partnership">الشراكات</a>
+            <a href="#contact">التواصل</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>قِمّة | Apex</h1>
+        <p>فريق نسائي سعودي يعمل في بيئة رقمية لبناء حضور تنافسي وإبداعي منظم في مجال الرياضات الإلكترونية وصناعة المحتوى الرقمي.</p>
+        <p class="sub-hero">نطوّر تجربة تجمع بين التدريب المنضبط، والإنتاج الرقمي المتسق، والعمل الجماعي المسؤول.</p>
+    </section>
+
+    <section class="trust">
+        <div>تشغيل رقمي منظم</div>
+        <div>مساران: تنافسي ومحتوى</div>
+        <div>حوكمة داخلية واضحة</div>
+        <div>مراجعة واعتماد قبل النشر</div>
+        <div>جاهزية للتعاون</div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>من نحن</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+            قِمّة | Apex فريق نسائي سعودي ناشئ يعمل عن بُعد، يجمع بين الاحترافية الرياضية وصناعة المحتوى في إطار منظم يركز على الجودة والانضباط.
+        </p>
+        <div class="grid">
+            <div class="card no-hover">
+                <h3>هوية واضحة</h3>
+                <p>فريق نسائي بطابع احترافي ونبرة متزنة وهوية رقمية موحدة.</p>
+            </div>
+            <div class="card no-hover">
+                <h3>تشغيل منظم</h3>
+                <p>نعتمد أدواراً واضحة ومسارات اعتماد تقلل العشوائية وترفع جودة التنفيذ.</p>
+            </div>
+            <div class="card no-hover">
+                <h3>نمو متدرج</h3>
+                <p>نتحرك بخطوات واقعية ومدروسة، مع التركيز على الاستمرارية قبل التوسع.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features grey-bg">
+        <h2>ما الذي يميز قِمّة | Apex؟</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>تكامل المسارين</h3><p>المسار التنافسي والمحتوى يعملان معًا لدعم النمو.</p>
+            </div>
+            <div class="card">
+                <h3>حوكمة واضحة</h3><p>آليات واضحة لتوزيع الأدوار واتخاذ القرار ومراجعة المخرجات.</p>
+            </div>
+            <div class="card">
+                <h3>سمعة منضبطة</h3><p>سياسات محتوى وخصوصية تعزز الثقة وقابلية التعاون.</p>
+            </div>
+            <div class="card">
+                <h3>قابليّة للنمو</h3><p>بنية تحتية قابلة للتوسع التدريجي دون فقدان التنظيم.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="strategy">
+        <h2>كيف نعمل؟</h2>
+        <div class="steps-grid">
+            <div class="step"><span>1</span><h4>التخطيط</h4><p>جدولة العمل وتوزيع المهام.</p></div>
+            <div class="step"><span>2</span><h4>التنفيذ</h4><p>التدريب والإنتاج وفق الأدوار.</p></div>
+            <div class="step"><span>3</span><h4>المراجعة</h4><p>مراجعة الجودة والامتثال.</p></div>
+            <div class="step"><span>4</span><h4>القياس</h4><p>متابعة مؤشرات الأداء دورياً.</p></div>
+        </div>
+    </section>
+
+    <section class="paths" id="paths">
+        <h2>مسارات العمل</h2>
+        <div class="grid">
+            <div class="card highlighted">
+                <h3>المسار التنافسي</h3><p>تطوير الجاهزية عبر التدريب المنتظم والتحليل والمتابعة المستمرة.</p>
+            </div>
+            <div class="card highlighted">
+                <h3>مسار المحتوى</h3><p>إنتاج محتوى رقمي يعكس هوية الفريق عبر تخطيط وتنفيذ احترافي.</p>
+            </div>
+            <div class="card highlighted">
+                <h3>التمكين والتشغيل</h3><p>بناء مهارات العضوات وتنظيم العمل الداخلي لاستدامة الأداء.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="partnership" id="partnership">
+        <h2>جاهزون للتعاون</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--grey-text);">نرحب بالتعاون مع الجهات والأفراد لدعم المبادرات النسائية الرقمية الجادة.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>ماذا نقدم؟</h3>
+                <ul>
+                    <li>محتوى رقمي متسق</li>
+                    <li>تمثيل نسائي منظم</li>
+                    <li>فرص تعاون إعلامي</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>ما الذي نبحث عنه؟</h3>
+                <ul>
+                    <li>شراكات محتوى</li>
+                    <li>دعم تدريبي وتقني</li>
+                    <li>فرص ظهور واستضافة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq grey-bg">
+        <h2>الأسئلة الشائعة</h2>
+        <div class="qa-container">
+            <div class="qa"><h3>هل الفريق جهة رسمية؟</h3><p>فريق تأسيسي ناشئ يعمل رقمياً ويطوّر عمله تدريجياً ضمن إطار منظم.</p></div>
+            <div class="qa"><h3>هل العمل حضوري؟</h3><p>الفريق يعمل بالكامل "عن بُعد" ضمن نموذج تشغيلي حديث.</p></div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>التواصل الرسمي</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>البريد الإلكتروني</h3>
+                <a href="mailto:info@apexesportscontent.com" class="email-link">info@apexesportscontent.com</a>
+                <a href="mailto:info@apexesportscontent.com" class="btn-main">إرسال رسالة الآن</a>
+            </div>
+            <div class="contact-card">
+                <h3>رقم التواصل</h3>
+                <a href="https://wa.me/966539837110" class="email-link" dir="ltr">+966 53 983 7110</a>
+                <a href="tel:+966539837110" class="btn-main">اتصل بنا</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>قِمّة | Apex - فريق نسائي سعودي رقمي</p>
+        <p style="font-size: 12px; margin-top: 10px;">جميع الحقوق محفوظة ©️ 2026</p>
+    </footer>
+
+</body>
+</html>
